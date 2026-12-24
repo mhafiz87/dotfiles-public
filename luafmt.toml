@@ -1,0 +1,15 @@
+# luafmt configuration (EmmyLua formatter)
+# Docs: https://github.com/EmmyLuaLs/emmylua-analyzer-rust/tree/main/docs/emmylua_formatter
+# Every option and its default: `luafmt --dump-default-config`
+
+[layout]
+max_line_width = 100
+
+[indent]
+kind = "Space"
+width = 4
+
+[syntax]
+# Parser grammar. Default is "Lua55"; pick your target, e.g.:
+# level = "LuaJIT"    # Neovim runtime configs, OpenResty, etc.
+# level = "Lua54"

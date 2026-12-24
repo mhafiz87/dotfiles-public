@@ -1,0 +1,75 @@
+# Configuration file for `prek`, a git hook framework written in Rust.
+# See https://prek.j178.dev for more information.
+#:schema https://www.schemastore.org/prek.json
+
+# ── General hygiene (prek built-ins: Rust-native, offline) ──
+# Full list: https://prek.j178.dev/reference/built-in-hooks/
+[[repos]]
+repo = "builtin"
+hooks = [
+    # Whitespace & file hygiene
+    { id = "trailing-whitespace" },
+    { id = "end-of-file-fixer" },
+    { id = "check-added-large-files" },
+    # Syntax validation
+    { id = "check-yaml" },
+    { id = "check-toml" },
+    { id = "check-json" },
+    # Safety
+    { id = "check-merge-conflict" },
+    { id = "detect-private-key" },
+    # Cross-platform filesystem safety (useful on Windows)
+    { id = "check-case-conflict" },
+    { id = "check-illegal-windows-names" },
+]
+
+# ── Linters & formatters (local hooks) ────────────────────
+# `language = "system"` runs the binaries installed on this machine (via PATH),
+# so no environments are downloaded and hooks start instantly.
+# Required tools: shellcheck, rumdl, selene, emmylua_check, luafmt
+[[repos]]
+repo = "local"
+
+# Shell script linting
+[[repos.hooks]]
+id = "shellcheck"
+name = "shellcheck"
+entry = "shellcheck"
+language = "system"
+types = ["shell"]
+
+# Markdown linting (lint-only; fixes are opt-in via `rumdl check --fix`)
+[[repos.hooks]]
+id = "rumdl"
+name = "rumdl (markdown lint)"
+entry = "rumdl"
+args = ["check"]
+language = "system"
+types = ["markdown"]
+
+# Lua linting
+[[repos.hooks]]
+id = "selene"
+name = "selene (lua lint)"
+entry = "selene"
+language = "system"
+files = "\\.luau?$"
+
+# Lua static analysis (EmmyLua diagnostics)
+[[repos.hooks]]
+id = "emmylua-check"
+name = "emmylua-check (lua diagnostics)"
+entry = "emmylua_check"
+language = "system"
+files = "\\.luau?$"
+
+# Lua formatting — runs last; rewrites files in place, so a commit that
+# introduces unformatted Lua fails once ("files were modified"): re-stage
+# and commit again.
+[[repos.hooks]]
+id = "luafmt"
+name = "luafmt (lua format)"
+entry = "luafmt"
+args = ["--write"]
+language = "system"
+files = "\\.luau?$"

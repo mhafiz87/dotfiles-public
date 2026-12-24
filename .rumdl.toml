@@ -1,0 +1,13 @@
+# rumdl configuration
+# Docs: https://rumdl.dev/configuration/
+
+[global]
+# MD013 (line length) is off: these docs use tables and long URLs that
+# cannot be wrapped. To re-enable with a generous limit instead:
+#   disable = []
+#
+#   [MD013]
+#   line-length = 120
+#   tables = false
+#   code_blocks = false
+disable = ["MD013"]

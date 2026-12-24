@@ -1,0 +1,65 @@
+# ── OS junk ────────────────────────────────────────────────
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+.directory
+.Trash-*
+
+# ── Editors / IDEs ────────────────────────────────────────
+# Keep .vscode only if you intentionally share it; uncomment to ignore.
+# .vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.vs/
+
+# ── Local / machine-specific ──────────────────────────────
+*.local
+*.private
+*.secret
+.env
+.env.*
+!.env.example
+secrets.*
+credentials*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# ── Logs & temp files ─────────────────────────────────────
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+tmp/
+cache/
+
+# ── Build / package artifacts ─────────────────────────────
+node_modules/
+dist/
+build/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ── Tooling caches ────────────────────────────────────────
+.pre-commit-cache/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
