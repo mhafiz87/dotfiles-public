@@ -143,3 +143,16 @@ neovim/
 - Adding a language: one `vim.lsp.enable` entry plus an optional override
   block. Servers must be reachable on PATH — no machine-specific absolute
   paths in this public repo.
+
+## Tips
+
+### Check which LSPs are active
+
+- Clients attached to the current buffer:
+  `:lua vim.print(vim.lsp.get_clients({ bufnr = 0 }))` — prints each
+  client's name, id, and root directory. Drop `bufnr` to list all running
+  clients.
+- `:checkhealth lsp` — overview of every enabled server: which are
+  configured, which attached to the current buffer, and why any failed.
+- The statusline (mini.statusline default content) shows the active LSP
+  names for the current buffer at a glance.
