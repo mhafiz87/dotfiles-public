@@ -1,0 +1,12 @@
+# selene config for neovim/ Lua code.
+#
+# selene only reads its config from $PWD (no upward/per-file search), so the
+# prek hook passes it explicitly: --config neovim/selene.toml
+#
+# "vim" chains lua51 + LuaJIT syntax + the vim global (see vim.yml next to
+# this file; selene resolves std libraries from the config's directory).
+std = "vim"
+
+# Lint tweaks go here, e.g.:
+# [config]
+# empty_if = { comments_count = true }

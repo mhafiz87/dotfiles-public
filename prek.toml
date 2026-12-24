@@ -47,19 +47,22 @@ args = ["check"]
 language = "system"
 types = ["markdown"]
 
-# Lua linting
+# Lua linting — selene only reads config from $PWD, so point it at neovim/selene.toml
 [[repos.hooks]]
 id = "selene"
 name = "selene (lua lint)"
 entry = "selene"
+args = ["--config", "neovim/selene.toml"]
 language = "system"
 files = "\\.luau?$"
 
-# Lua static analysis (EmmyLua diagnostics)
+# Lua static analysis (EmmyLua diagnostics) — emmylua_check discovers config
+# from the cwd (repo root), so point it at neovim/.emmyrc.json explicitly
 [[repos.hooks]]
 id = "emmylua-check"
 name = "emmylua-check (lua diagnostics)"
 entry = "emmylua_check"
+args = ["-c", "neovim/.emmyrc.json"]
 language = "system"
 files = "\\.luau?$"
 

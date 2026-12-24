@@ -31,7 +31,8 @@ neovim/
 │   ├── ftplugin/           # filetype overrides (nvim loads these natively)
 │   └── queries/            # custom tree-sitter queries / injections
 ├── selene.toml             # Lua lint settings for this tree (std, globals)
-└── .emmyrc.json            # EmmyLua analyzer settings (neovim runtime, vim globals)
+├── vim.yml                 # selene std library: lua51 base + vim global
+└── .emmyrc.json            # EmmyLua analyzer settings (LuaJIT runtime, vim globals)
 ```
 
 ## Conventions
@@ -41,4 +42,6 @@ neovim/
 - **Overrides live in `after/`:** filetype-specific tweaks and tree-sitter query overrides go in `after/ftplugin/` and `after/queries/`, not in `lua/`.
 - **Symlink target:** the whole `neovim/` directory is linked (Windows junction / Linux symlink) to the Neovim config dir (`%LOCALAPPDATA%\nvim` on Windows, `~/.config/nvim` on Linux — see README), so `init.lua` must stay at `neovim/init.lua`. This spec and the lint configs ride along harmlessly.
 - **Formatting:** the repo-root `luafmt.toml` governs `neovim/**/*.lua` (luafmt discovers config upward from each file). Do not add a nested one unless this tree needs a different style.
-- **Lint config discovery:** verify at implementation time that `selene` and `emmylua_check` (run by prek from the repo root) pick up the nested `selene.toml` / `.emmyrc.json`; fallback is root-level configs or per-hook args.
+- **Lint config discovery (verified):** prek runs both tools from the repo root and they need explicit config paths — the selene hook passes `--config neovim/selene.toml`, the emmylua-check hook passes `-c neovim/.emmyrc.json`. selene reads config from `$PWD` only (no upward search); emmylua_check discovers config relative to cwd.
+- **selene syntax ceiling:** the installed selene build has no `luajit` feature — it parses Lua 5.1 only. Avoid LuaJIT-only syntax (`//`, `goto`, bitwise ops) in files selene checks, or rebuild selene with the feature enabled.
+- **EmmyLua setup:** `vim` is whitelisted via `diagnostics.globals` in `.emmyrc.json` — the same file the EmmyLuaLs editor picks up (root marker). Full `vim.api.*` typing (`workspace.library` → `$VIMRUNTIME`) is machine-specific and belongs in the editor's LSP settings, not the committed config.

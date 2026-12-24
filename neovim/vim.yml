@@ -1,0 +1,10 @@
+# selene standard library for Neovim configs (used via std = "vim" in selene.toml)
+# Format: https://kampfkarren.github.io/selene/usage/std.html
+#
+# NOTE: no `lua_versions: luajit` here — the installed selene build has no
+# luajit feature, so it parses Lua 5.1 syntax only (no `//`, goto, bitwise
+# ops in files selene checks).
+base: lua51
+globals:
+  vim:
+    any: true
