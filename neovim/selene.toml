@@ -7,6 +7,11 @@
 # this file; selene resolves std libraries from the config's directory).
 std = "vim"
 
-# Lint tweaks go here, e.g.:
+[lints]
+# lazy.nvim plugin and keymap specs are intentionally mixed tables
+# (positional entry + named fields), e.g. { "folke/which-key.nvim", event = ... }
+mixed_table = "allow"
+
+# Per-lint settings go under [config], e.g.:
 # [config]
 # empty_if = { comments_count = true }

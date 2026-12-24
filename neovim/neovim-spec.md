@@ -61,3 +61,13 @@ neovim/
   directory anchor (empty spec list until the first plugin).
 - Options and leaders load before lazy.nvim evaluates specs (init.lua order),
   so specs may reference `<leader>`.
+
+### Which-key: keymap discovery
+
+- Use [which-key.nvim](https://github.com/folke/which-key.nvim) for keymap
+  discovery and group hints.
+- Spec lives in `lua/plugins/editor.lua` (editor-utility plugins group
+  there); loads on the `VeryLazy` event.
+- Register `<leader>?` to show buffer-local keymaps.
+- Every mapping defined anywhere in the config sets a `desc` field so
+  which-key can display it.
