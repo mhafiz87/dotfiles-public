@@ -26,7 +26,7 @@ neovim/
 │   │   ├── files.lua       # neo-tree/oil + fzf-lua/telescope
 │   │   ├── git.lua         # gitsigns, diffview
 │   │   ├── terminal.lua    # toggleterm
-│   │   └── ui.lua          # mini.icons, lualine, noice, dashboard
+│   │   └── ui.lua          # mini.icons, mini.statusline, noice, dashboard
 │   └── util.lua            # small helpers shared by config + plugins
 ├── after/
 │   ├── ftplugin/           # filetype overrides (nvim loads these natively)
@@ -108,6 +108,16 @@ neovim/
   `require("mini.icons").setup()` automatically.
 - Switch to the main branch (`version = false`) only if a requirement
   needs an unreleased feature.
+
+### Statusline: mini.statusline
+
+- Use [mini.statusline](https://github.com/nvim-mini/mini.statusline) as the
+  statusline. Spec lives in `lua/plugins/ui.lua`; tracks the stable channel
+  (`version = "*"`) and depends on mini.icons for file-type icons.
+- Default content: mode, git branch, diff, diagnostics, LSP, filename with
+  icon, file info, location, search count. The mode section compensates for
+  `showmode = false` in options.lua.
+- Global statusline (`laststatus = 3`) is already set in options.lua.
 
 ### LSP: nvim-lspconfig config pack
 

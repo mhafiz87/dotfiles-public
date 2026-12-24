@@ -8,5 +8,13 @@ return {
         "nvim-mini/mini.icons",
         version = "*",
         opts = {}
+    },
+    {
+        -- Statusline; uses mini.icons for file-type icons.
+        -- version = "*" tracks the stable channel; see neovim-spec.md.
+        "nvim-mini/mini.statusline",
+        version = "*",
+        dependencies = { "nvim-mini/mini.icons" },
+        opts = {}
     }
 }
