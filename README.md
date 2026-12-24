@@ -8,7 +8,7 @@ My personal dotfiles and shell/tooling configuration, shared publicly for conven
 | --- | --- |
 | `git/` | Git configuration (`.gitconfig`, aliases, ignore rules) |
 | `shell/` | Shell configuration (bash/zsh/PowerShell profiles, functions, aliases) |
-| `editor/` | Editor configuration (Neovim, VS Code settings) |
+| `neovim/` | Neovim configuration (init.lua, lua/, after/) |
 | `terminal/` | Terminal emulator config (Windows Terminal, etc.) |
 | `scripts/` | Helper scripts for setup and daily use |
 
@@ -47,6 +47,52 @@ Then apply the configs you want. Common approaches:
 - **Symlink** files into place (e.g. `ln -s $(pwd)/git/.gitconfig ~/.gitconfig`)
 - **Copy** them manually
 - Run a setup script once one is added (e.g. `scripts/install.ps1` / `scripts/install.sh`)
+
+<details>
+<summary><strong>Neovim</strong> — symlink <code>neovim/</code> into place</summary>
+
+Keep the Neovim config in `neovim/` inside this repo (create it if missing), then link it where Neovim looks for it.
+
+**Windows 11 (PowerShell)** — creates a junction at `%LOCALAPPDATA%\nvim`; junctions need no admin rights (use `-ItemType SymbolicLink` instead if Developer Mode is on):
+
+```powershell
+# Adjust to wherever you cloned this repo
+$repo = "C:\Users\<YOU>\dotfiles-public"
+$src  = Join-Path $repo "neovim"
+$link = Join-Path $env:LOCALAPPDATA "nvim"
+
+if (-not (Test-Path $src)) { throw "Neovim config not found: $src" }
+
+if (Test-Path $link) {
+    if ((Get-Item $link -Force).LinkType) { Write-Host "Already linked: $link" }
+    else { throw "$link exists and is not a link — move it aside first" }
+} else {
+    New-Item -ItemType Junction -Path $link -Target $src | Out-Null
+    Write-Host "Linked $link -> $src"
+}
+```
+
+**Linux (bash)** — creates a symlink at `~/.config/nvim`:
+
+```sh
+# Adjust to wherever you cloned this repo
+repo="$HOME/dotfiles-public"
+src="$repo/neovim"
+link="$HOME/.config/nvim"
+
+[ -d "$src" ] || { echo "Neovim config not found: $src" >&2; exit 1; }
+
+if [ -e "$link" ] && [ ! -L "$link" ]; then
+    echo "$link exists and is not a symlink — move it aside first" >&2
+    exit 1
+fi
+
+mkdir -p "$(dirname "$link")"
+ln -sfn "$src" "$link"
+echo "Linked $link -> $src"
+```
+
+</details>
 
 ## Working with this repo
 

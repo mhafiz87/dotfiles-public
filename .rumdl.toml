@@ -11,3 +11,7 @@
 #   tables = false
 #   code_blocks = false
 disable = ["MD013"]
+
+# README uses <details>/<summary> collapsible blocks (intentional inline HTML)
+[per-file-ignores]
+"README.md" = ["MD033"]
