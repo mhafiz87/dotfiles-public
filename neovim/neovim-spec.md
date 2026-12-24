@@ -20,7 +20,7 @@ neovim/
 │   │   ├── init.lua        # tracked directory anchor; empty spec list for now
 │   │   ├── colorscheme.lua
 │   │   ├── completion.lua  # blink.cmp or nvim-cmp
-│   │   ├── lsp.lua         # mason + lspconfig/blink capabilities + servers
+│   │   ├── lsp.lua         # nvim-lspconfig config pack + vim.lsp.enable servers
 │   │   ├── treesitter.lua  # parsers, highlight, indent
 │   │   ├── editor.lua      # which-key, comment, surround, etc.
 │   │   ├── files.lua       # neo-tree/oil + fzf-lua/telescope
@@ -83,3 +83,24 @@ neovim/
   `require("mini.icons").setup()` automatically.
 - Switch to the main branch (`version = false`) only if a requirement
   needs an unreleased feature.
+
+### LSP: nvim-lspconfig + EmmyLuaLs
+
+- Use [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) as a
+  *config pack*: its server configs live in the plugin's `lsp/` directory
+  and `vim.lsp.config` discovers them automatically. The legacy
+  `require("lspconfig")` framework is deprecated upstream — never use it;
+  configure with `vim.lsp.config()` and activate with `vim.lsp.enable()`.
+- Spec lives in `lua/plugins/lsp.lua`; lazy-loads on `BufReadPre` /
+  `BufNewFile`, and its `config` calls `vim.lsp.enable(...)`.
+- First server: `emmylua_ls` (EmmyLuaLs). The pack's config assumes the
+  binary is on PATH and uses `.emmyrc.json` as a root marker, so this
+  repo's `.emmyrc.json` drives in-editor diagnostics (same file the prek
+  `emmylua_check` hook reads) — no overrides needed.
+- Servers are installed system-wide (PATH); Mason is not used.
+- Per-server customization: `vim.lsp.config(name, {...})` in the spec, or
+  `after/lsp/<name>.lua` once overrides grow (the latter wins over the
+  pack's config by runtimepath priority).
+- Adding a language: one `vim.lsp.enable` entry plus an optional override
+  block. Servers must be reachable on PATH — no machine-specific absolute
+  paths in this public repo.
