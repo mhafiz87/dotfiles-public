@@ -26,7 +26,7 @@ neovim/
 │   │   ├── files.lua       # neo-tree/oil + fzf-lua/telescope
 │   │   ├── git.lua         # gitsigns, diffview
 │   │   ├── terminal.lua    # toggleterm
-│   │   └── ui.lua          # lualine, noice, dashboard
+│   │   └── ui.lua          # mini.icons, lualine, noice, dashboard
 │   └── util.lua            # small helpers shared by config + plugins
 ├── after/
 │   ├── ftplugin/           # filetype overrides (nvim loads these natively)
@@ -68,6 +68,18 @@ neovim/
   discovery and group hints.
 - Spec lives in `lua/plugins/editor.lua` (editor-utility plugins group
   there); loads on the `VeryLazy` event.
+- Layout preset: `"helix"` — narrow side panel in the top-right corner.
 - Register `<leader>?` to show buffer-local keymaps.
 - Every mapping defined anywhere in the config sets a `desc` field so
   which-key can display it.
+
+### Icons: mini.icons
+
+- Use [mini.icons](https://github.com/nvim-mini/mini.icons) as the icon
+  provider (which-key `icons.*` plus future UI plugins).
+- Spec lives in `lua/plugins/ui.lua`; tracks the stable channel
+  (`version = "*"`) and loads at startup so which-key detects it during
+  its `VeryLazy` setup. `opts = {}` makes lazy.nvim call
+  `require("mini.icons").setup()` automatically.
+- Switch to the main branch (`version = false`) only if a requirement
+  needs an unreleased feature.
