@@ -167,6 +167,53 @@ neovim/
   block. Servers must be reachable on PATH — no machine-specific absolute
   paths in this public repo.
 
+### Treesitter: nvim-treesitter
+
+- Use [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
+  for parser management, syntax highlighting, and indentation. Spec lives in
+  `lua/plugins/treesitter.lua`.
+- Branch: `main` — the active rewrite (requires nvim 0.12+). `master` is
+  frozen for nvim 0.11, and the old `require("nvim-treesitter.configs")`
+  API does not exist on `main`. Chosen over alternatives (e.g.
+  tree-sitter-manager) because it is the upstream project the others borrow
+  queries from, the only one shipping indent queries, and actively
+  maintained.
+- `lazy = false`: the plugin registers filetype→language mappings when it
+  loads, and lazy.nvim does not support lazy-loading it.
+- `build = ":TSUpdate"`: refreshes installed parsers after a plugin update;
+  a no-op until parsers are installed.
+- Wiring (in the spec's `config`): a `FileType` autocmd calls
+  `vim.treesitter.start()` — pcall-guarded, because it *errors* (rather
+  than returning false) when no parser exists for the filetype — and on
+  success sets `indentexpr` to
+  `v:lua.require'nvim-treesitter'.indentexpr()`.
+- Autocmd ordering (verified on 0.13): core registers its `filetypeplugin`
+  and `filetypeindent` FileType autocmds before plugins load, so this
+  autocmd runs after them — when a parser exists, its `indentexpr` wins
+  over a core indent script (e.g. `GetVimIndent`); when none exists the
+  core value (or `smartindent`) stays. A `syntaxset` autocmd runs last and
+  falls back to legacy syntax only when treesitter highlighting is not
+  active (`b:ts_highlight`, set by the highlighter).
+- Bundled parsers: nvim 0.13 ships eight parsers **and** their queries out
+  of the box — `c`, `diff`, `lua`, `markdown`, `markdown_inline`, `query`,
+  `vim`, `vimdoc` — so these highlight with no plugin and no compiler.
+  Everything else needs an install.
+- Installing languages: `:TSInstall <name>` (async; `!` forces). Requires
+  tree-sitter-cli ≥ 0.26.1, tar, curl, and a C compiler on PATH — without
+  a compiler only the bundled parsers work.
+- Parser-name discovery: `:TSInstall <Tab>` completes all available parser
+  names (the filter is a substring match, not prefix); Lua API
+  `require("nvim-treesitter").get_available()` / `.get_installed()` (the
+  latter only sees plugin-installed parsers, never bundled ones);
+  `vim.api.nvim_get_runtime_file("parser/*", true)` lists every parser on
+  the runtimepath; [SUPPORTED_LANGUAGES.md](https://github.com/nvim-treesitter/nvim-treesitter/blob/main/SUPPORTED_LANGUAGES.md)
+  is the canonical list (tier + query coverage);
+  `:checkhealth nvim-treesitter`.
+- `jsonc` files: no jsonc parser exists; the plugin maps the `jsonc`
+  filetype to the `json` parser, so installing `json` covers `.jsonc`.
+- Custom query overrides go in `after/queries/` (see Conventions), not in
+  the plugin spec.
+
 ## Tips
 
 ### Check which LSPs are active
