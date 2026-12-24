@@ -98,6 +98,25 @@ neovim/
 - Every mapping defined anywhere in the config sets a `desc` field so
   which-key can display it.
 
+### Keymaps: global ergonomics
+
+- `lua/config/keymaps.lua` holds the global mappings; every one sets a
+  `desc` for which-key.
+- `jk` exits insert and command-line mode (`<Esc>`); it relies on
+  `timeoutlen` so literal "jk" text isn't eaten.
+- `n` / `N` cycle search matches centered, opening folds around the match
+  (`nzzzv` / `Nzzzv`).
+- Visual-mode `<` / `>` indent/outdent and re-select the region (`<gv` /
+  `>gv`) so repeated indentation doesn't need re-selection.
+- Visual-mode `y` yanks the selection and keeps the cursor where it was
+  (Vim's default jumps to the start of the yanked region); it parks the
+  corner in mark `z` and jumps back.
+- `<A-j>` / `<A-k>` move the current line (normal/insert) or the visual
+  selection down/up and re-indent (`==` / `gv=`); insert-mode variants
+  return to insert mode with `gi`. Alt sequences depend on the terminal.
+- Normal-mode `~` toggles case and keeps the cursor on the character
+  (Vim's default steps right one); the count is passed through.
+
 ### Icons: mini.icons
 
 - Use [mini.icons](https://github.com/nvim-mini/mini.icons) as the icon
