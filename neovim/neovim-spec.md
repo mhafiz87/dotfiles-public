@@ -114,9 +114,12 @@ neovim/
 - Use [mini.statusline](https://github.com/nvim-mini/mini.statusline) as the
   statusline. Spec lives in `lua/plugins/ui.lua`; tracks the stable channel
   (`version = "*"`) and depends on mini.icons for file-type icons.
-- Default content: mode, git branch, diff, diagnostics, LSP, filename with
-  icon, file info, location, search count. The mode section compensates for
-  `showmode = false` in options.lua.
+- Content: custom `content.active` mirroring mini.statusline's default
+  composition (mode, git branch, diff, diagnostics, LSP, filename with
+  icon, file info, location, search count), with the LSP section replaced
+  by a local helper showing attached clients' *names* (e.g.
+  `󰰎 emmylua_ls`) instead of the built-in '+' count. The mode section
+  compensates for `showmode = false` in options.lua.
 - Global statusline (`laststatus = 3`) is already set in options.lua.
 
 ### LSP: nvim-lspconfig config pack
