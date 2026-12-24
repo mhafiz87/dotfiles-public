@@ -1,0 +1,2 @@
+-- Diagnostic UI (signs, virtual text, floats). Requirements accumulate here
+-- as the spec grows.

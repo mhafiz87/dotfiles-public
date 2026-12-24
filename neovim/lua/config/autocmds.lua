@@ -1,0 +1,3 @@
+-- Autocommands. Requirements accumulate here as the spec grows.
+-- Prefer vim.api.nvim_create_autocmd / vim.api.nvim_create_augroup with
+-- descriptive group names.

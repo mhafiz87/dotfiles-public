@@ -1,0 +1,4 @@
+-- Global keymaps. Requirements accumulate here as the spec grows.
+-- Conventions: <leader> and <localleader> are set in options.lua; prefer
+-- <leader> for user-facing mappings and which-key-style group prefixes once
+-- a plugin spec defines them.

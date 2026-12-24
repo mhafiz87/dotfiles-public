@@ -7,16 +7,17 @@ Natural-language specification for this Neovim configuration. This file is the s
 ```text
 neovim/
 ├── neovim-spec.md          # this file — source of truth
-├── init.lua                # minimal entry: bootstrap lazy.nvim, then require("config")
+├── init.lua                # minimal entry: options → bootstrap lazy.nvim → wire config
 ├── lua/
 │   ├── config/
-│   │   ├── init.lua        # wiring: options → keymaps → autocmds → diagnostics
+│   │   ├── init.lua        # wiring: keymaps → autocmds → diagnostics (options loads first)
 │   │   ├── lazy.lua        # lazy.nvim bootstrap + imports lua/plugins/*
 │   │   ├── options.lua     # editor options (numbers, tabs, search, undo, ...)
 │   │   ├── keymaps.lua     # global keymaps + leader conventions
 │   │   ├── autocmds.lua    # autocommands (yank highlight, rescans, ...)
 │   │   └── diagnostics.lua # diagnostic signs / virtual text / floats
 │   ├── plugins/            # one file per concern; each file is a spec table
+│   │   ├── init.lua        # tracked directory anchor; empty spec list for now
 │   │   ├── colorscheme.lua
 │   │   ├── completion.lua  # blink.cmp or nvim-cmp
 │   │   ├── lsp.lua         # mason + lspconfig/blink capabilities + servers
@@ -45,3 +46,18 @@ neovim/
 - **Lint config discovery (verified):** prek runs both tools from the repo root and they need explicit config paths — the selene hook passes `--config neovim/selene.toml`, the emmylua-check hook passes `-c neovim/.emmyrc.json`. selene reads config from `$PWD` only (no upward search); emmylua_check discovers config relative to cwd.
 - **selene syntax ceiling:** the installed selene build has no `luajit` feature — it parses Lua 5.1 only. Avoid LuaJIT-only syntax (`//`, `goto`, bitwise ops) in files selene checks, or rebuild selene with the feature enabled.
 - **EmmyLua setup:** `vim` is whitelisted via `diagnostics.globals` in `.emmyrc.json` — the same file the EmmyLuaLs editor picks up (root marker). Full `vim.api.*` typing (`workspace.library` → `$VIMRUNTIME`) is machine-specific and belongs in the editor's LSP settings, not the committed config.
+
+## Requirements
+
+### Package manager: lazy.nvim
+
+- Use [lazy.nvim](https://github.com/folke/lazy.nvim) as the plugin manager.
+- `lua/config/lazy.lua` bootstraps it: when missing, clone
+  `--branch=stable --filter=blob:none` into `stdpath("data")/lazy/lazy.nvim`,
+  prepend it to the runtimepath, then
+  `require("lazy").setup({ spec = { { import = "plugins" } } })`.
+- Plugin specs live in `lua/plugins/<concern>.lua` — one file per concern,
+  each returning a spec table; `lua/plugins/init.lua` is the tracked
+  directory anchor (empty spec list until the first plugin).
+- Options and leaders load before lazy.nvim evaluates specs (init.lua order),
+  so specs may reference `<leader>`.
