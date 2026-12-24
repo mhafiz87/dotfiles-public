@@ -57,7 +57,8 @@ neovim/
 - Indentation: `expandtab`, `shiftwidth`/`tabstop`/`softtabstop` = 4,
   `smartindent`.
 - Appearance: `number` + `relativenumber`, `termguicolors`, `cursorline`,
-  `signcolumn = "yes"`, `scrolloff`/`sidescrolloff` = 8, `breakindent`,
+  `signcolumn = "yes"`, `scrolloff`/`sidescrolloff` = 8, `wrap = false`
+  (pinned — Neovim already defaults to off), `breakindent`,
   `list` with `listchars`, `winborder = "rounded"`, `smoothscroll`,
   `laststatus = 3`, `showmode = false` (statusline plugin shows the mode).
 - Search: `ignorecase` + `smartcase`, `hlsearch`, `incsearch`,
