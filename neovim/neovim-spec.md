@@ -84,7 +84,7 @@ neovim/
 - Switch to the main branch (`version = false`) only if a requirement
   needs an unreleased feature.
 
-### LSP: nvim-lspconfig + EmmyLuaLs
+### LSP: nvim-lspconfig config pack
 
 - Use [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) as a
   *config pack*: its server configs live in the plugin's `lsp/` directory
@@ -93,10 +93,14 @@ neovim/
   configure with `vim.lsp.config()` and activate with `vim.lsp.enable()`.
 - Spec lives in `lua/plugins/lsp.lua`; lazy-loads on `BufReadPre` /
   `BufNewFile`, and its `config` calls `vim.lsp.enable(...)`.
-- First server: `emmylua_ls` (EmmyLuaLs). The pack's config assumes the
+- Server 1: `emmylua_ls` (EmmyLuaLs). The pack's config assumes the
   binary is on PATH and uses `.emmyrc.json` as a root marker, so this
   repo's `.emmyrc.json` drives in-editor diagnostics (same file the prek
   `emmylua_check` hook reads) — no overrides needed.
+- Server 2: `markdown_oxide` ([Obsidian-compatible PKM LSP](https://github.com/Feel-ix-343/markdown-oxide)).
+  The pack's config assumes the binary is on PATH; root markers are
+  `.git` / `.obsidian` / `.moxide.toml`. Its `on_attach` adds the
+  `:LspToday` / `:LspTomorrow` / `:LspYesterday` daily-note commands.
 - Servers are installed system-wide (PATH); Mason is not used.
 - Per-server customization: `vim.lsp.config(name, {...})` in the spec, or
   `after/lsp/<name>.lua` once overrides grow (the latter wins over the

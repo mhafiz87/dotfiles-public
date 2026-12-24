@@ -12,7 +12,9 @@ return {
             -- emmylua_ls: the pack's config assumes the `emmylua_ls` binary
             -- is on PATH and uses .emmyrc.json as a root marker, so this
             -- repo's analyzer config drives the in-editor diagnostics.
-            vim.lsp.enable({ "emmylua_ls" })
+            -- markdown_oxide: Obsidian-compatible PKM LSP; the pack's config
+            -- assumes the binary is on PATH (.git is a root marker here).
+            vim.lsp.enable({ "emmylua_ls", "markdown_oxide" })
         end
     }
 }
