@@ -6,7 +6,12 @@ return {
         "folke/which-key.nvim",
         event = "VeryLazy",
         opts = {
-            preset = "helix"
+            preset = "helix",
+            spec = {
+                -- hide the hydra triggers themselves from the popup
+                { "].", hidden = true },
+                { "[.", hidden = true }
+            }
         },
         keys = {
             {
@@ -15,6 +20,20 @@ return {
                     require("which-key").show({ global = false })
                 end,
                 desc = "Buffer Local Keymaps (which-key)"
+            },
+            {
+                "].",
+                function ()
+                    require("which-key").show({ keys = "]", loop = true })
+                end,
+                desc = "Next Hydra Mode (which-key)"
+            },
+            {
+                "[.",
+                function ()
+                    require("which-key").show({ keys = "[", loop = true })
+                end,
+                desc = "Prev Hydra Mode (which-key)"
             }
         }
     }

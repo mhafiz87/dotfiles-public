@@ -70,6 +70,11 @@ neovim/
   there); loads on the `VeryLazy` event.
 - Layout preset: `"helix"` — narrow side panel in the top-right corner.
 - Register `<leader>?` to show buffer-local keymaps.
+- `].` / `[.` open the looping hydra menus for `]` / `[` (which-key
+  `show({ keys = ..., loop = true })`): the popup stays open until
+  `<esc>`, letting you chain next/prev actions (buffers, diagnostics,
+  quickfix, ...) without re-triggering. The trigger mappings are hidden
+  from the popup itself.
 - Every mapping defined anywhere in the config sets a `desc` field so
   which-key can display it.
 
