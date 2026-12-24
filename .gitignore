@@ -63,3 +63,5 @@ venv/
 .ruff_cache/
 .mypy_cache/
 .pytest_cache/
+# Local Neovim undo/data when nvim runs inside the repo
+.nvim/
