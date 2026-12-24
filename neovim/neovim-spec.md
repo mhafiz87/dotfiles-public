@@ -49,6 +49,26 @@ neovim/
 
 ## Requirements
 
+### Options: editor defaults
+
+- `lua/config/options.lua` sets the global defaults (`vim.opt` / `vim.g`
+  only), loaded first in `init.lua` before lazy.nvim evaluates specs.
+- Leaders: `mapleader` / `maplocalleader` = `<Space>`.
+- Indentation: `expandtab`, `shiftwidth`/`tabstop`/`softtabstop` = 4,
+  `smartindent`.
+- Appearance: `number` + `relativenumber`, `termguicolors`, `cursorline`,
+  `signcolumn = "yes"`, `scrolloff`/`sidescrolloff` = 8, `breakindent`,
+  `list` with `listchars`, `winborder = "rounded"`, `smoothscroll`,
+  `laststatus = 3`, `showmode = false` (statusline plugin shows the mode).
+- Search: `ignorecase` + `smartcase`, `hlsearch`, `incsearch`,
+  `inccommand = "split"`.
+- Files: `undofile` (persistent undo; the default `undodir`
+  `stdpath("state")/undo` is created via `vim.fn.mkdir`), `swapfile = false`,
+  `clipboard = "unnamedplus"`, `confirm`, `autoread`, `hidden`, `mouse = "a"`,
+  `jumpoptions = "clean,stack"`.
+- Splits & responsiveness: `splitright`, `splitbelow`, `updatetime = 200`,
+  `timeoutlen = 300` (snappier which-key popups).
+
 ### Package manager: lazy.nvim
 
 - Use [lazy.nvim](https://github.com/folke/lazy.nvim) as the plugin manager.

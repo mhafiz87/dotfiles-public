@@ -1,5 +1,56 @@
 -- Editor options (vim.opt / vim.g only).
 -- Requirements accumulate here as the spec grows.
 
+-- Leaders
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+
+-- Indentation & whitespace
+vim.opt.expandtab = true
+vim.opt.shiftwidth = 4
+vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
+vim.opt.smartindent = true
+
+-- Appearance
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.termguicolors = true
+vim.opt.cursorline = true
+vim.opt.signcolumn = "yes"
+vim.opt.scrolloff = 8
+vim.opt.sidescrolloff = 8
+vim.opt.breakindent = true
+vim.opt.list = true
+vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+vim.opt.winborder = "rounded"
+vim.opt.smoothscroll = true
+vim.opt.laststatus = 3
+vim.opt.showmode = false
+
+-- Search
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.hlsearch = true
+vim.opt.incsearch = true
+vim.opt.inccommand = "split"
+
+-- Editing / files
+vim.opt.undofile = true
+vim.opt.swapfile = false
+vim.opt.clipboard = "unnamedplus"
+vim.opt.confirm = true
+vim.opt.autoread = true
+vim.opt.hidden = true
+vim.opt.mouse = "a"
+vim.opt.jumpoptions = "clean,stack"
+
+-- Splits & responsiveness
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.updatetime = 200
+vim.opt.timeoutlen = 300
+
+-- Persistent undo directory: default undodir is stdpath("state")/undo,
+-- which Neovim does not create on its own.
+vim.fn.mkdir(vim.fn.stdpath("state") .. "/undo", "p")
