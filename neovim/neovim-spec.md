@@ -24,7 +24,7 @@ neovim/
 │   │   ├── completion.lua  # blink.cmp + colorful-menu
 │   │   ├── lsp.lua         # nvim-lspconfig config pack + vim.lsp.enable servers
 │   │   ├── treesitter.lua  # parsers, highlight, indent
-│   │   ├── editor.lua      # which-key, comment, surround, etc.
+│   │   ├── editor.lua      # which-key, flash, comment, surround, etc.
 │   │   ├── files.lua       # fff file/content search picker
 │   │   ├── git.lua         # gitsigns, diffview
 │   │   ├── terminal.lua    # toggleterm
@@ -125,7 +125,28 @@ neovim/
   which-key can display it.
 - Leader group labels (in `opts.spec`, rendered as `+<name>`):
   `<leader>h` → `+hunk` (gitsigns), `<leader>g` → `+diffview`,
-  `<leader>f` → `+find` (fff), `<leader>p` → `+python` (pydochide).
+  `<leader>f` → `+find` (fff), `<leader>p` → `+python` (pydochide),
+  `<leader><leader>` → `+flash` (flash.nvim).
+
+### Navigation: flash
+
+- Use [flash.nvim](https://github.com/folke/flash.nvim) for labelled
+  jumps, enhanced `f`/`t`/`F`/`T` motions, and treesitter selection.
+  Spec lives in `lua/plugins/editor.lua` (editor-utility plugins group
+  there); loads on the `VeryLazy` event.
+- No `opts`: upstream defaults apply — char motions enabled,
+  multi-window jumps, `modes.search.enabled = false` (labels appear
+  during `/` / `?` only when toggled with `<c-s>`), so existing
+  `n` / `N` + `hlsearch` behaviour is untouched.
+- Keys use a double-leader prefix so bare `s`/`S`/`r`/`R` keep their
+  built-in meanings: `<leader><leader>s` (`n`/`x`/`o`) jump,
+  `<leader><leader>S` (`n`/`x`/`o`) treesitter, `<leader><leader>r`
+  (`o`) remote, `<leader><leader>R` (`o`/`x`) treesitter search, and
+  `<c-s>` (`c`) toggles search labels. All use `function()`
+  rhs (never `:lua` / `<cmd>lua`) so dot-repeat works.
+- `S` / `R` need a treesitter parser for the filetype; files without
+  one fall back gracefully. No `<C-Space>` treesitter binding — that
+  would collide with blink.cmp's super-tab trigger.
 
 ### Keymaps: global ergonomics
 
