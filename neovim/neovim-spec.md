@@ -173,9 +173,9 @@ neovim/
 - No diagnostic plugin: diagnostics come from the LSP servers
   (ruff, basedpyright, emmylua_ls, ryl, markdown_oxide) via native
   `vim.diagnostic`.
-- `lua/config/diagnostics.lua` sets only `severity_sort = true`;
-  signs, virtual text, underline, and float style keep Neovim
-  defaults.
+- `lua/config/diagnostics.lua` sets `severity_sort = true` and emoji
+  sign glyphs (`💥` error, `⚠️` warning, `💡` info, `🔍` hint);
+  virtual text, underline, and float style keep Neovim defaults.
 - Keymaps (normal mode, `function()` rhs, `desc` for which-key):
   `]d` / `[d` jump to the next/previous diagnostic via
   `vim.diagnostic.jump({ count = ±1 })` and then show its float via

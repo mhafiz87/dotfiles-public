@@ -1,9 +1,19 @@
 -- Diagnostic UI (signs, virtual text, floats). Baseline only: LSP servers
--- publish diagnostics via vim.diagnostic; signs, virtual text, underline,
--- and float style keep Neovim defaults. Only severity_sort is enabled,
--- so errors surface before warnings/hints.
+-- publish diagnostics via vim.diagnostic; virtual text, underline,
+-- and float style keep Neovim defaults. Sign glyphs are emoji; only
+-- severity_sort is enabled, so errors surface before warnings/hints.
 
-vim.diagnostic.config({ severity_sort = true })
+vim.diagnostic.config({
+    severity_sort = true,
+    signs = {
+        text = {
+            [vim.diagnostic.severity.ERROR] = "💥",
+            [vim.diagnostic.severity.WARN] = "⚠️",
+            [vim.diagnostic.severity.INFO] = "💡",
+            [vim.diagnostic.severity.HINT] = "🔍"
+        }
+    }
+})
 
 -- Jump to the next/previous diagnostic, then show its float. These feed
 -- the ] / [ hydra loop. The float opens on a schedule with
