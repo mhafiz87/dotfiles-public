@@ -196,6 +196,25 @@ neovim/
   The pack's config assumes the binary is on PATH; root markers are
   `.git` / `.obsidian` / `.moxide.toml`. Its `on_attach` adds the
   `:LspToday` / `:LspTomorrow` / `:LspYesterday` daily-note commands.
+- Server 3: `ruff` — Ruff's built-in Rust LSP (stable since v0.5.3; the
+  standalone `ruff-lsp` is deprecated). Linting, code actions, and
+  formatting for python; `cmd = { "ruff", "server" }`, binary from
+  `pip install ruff`. Root markers: `pyproject.toml`, `ruff.toml`,
+  `.ruff.toml`, `.git`. Settings go through
+  `vim.lsp.config("ruff", { init_options = { settings = ... } })`;
+  project rules live in `pyproject.toml` (`[tool.ruff]`).
+- Server 4: `basedpyright` — a [pyright](https://detachhead.github.io/basedpyright)
+  fork; type checking, completion, hover, and navigation for python.
+  `cmd = { "basedpyright-langserver", "--stdio" }`, binary from
+  `npm install -g basedpyright`. Root markers: `pyrightconfig.json`,
+  `pyproject.toml`, `setup.py`, `setup.cfg`, `requirements.txt`,
+  `Pipfile`, `.git`. Its `on_attach` adds the buffer commands
+  `:LspPyrightOrganizeImports` and `:LspPyrightSetPythonPath`.
+- Per-filetype attach: every pack config declares `filetypes`, so
+  `vim.lsp.enable` alone starts each server when a matching buffer
+  loads — no manual FileType autocmd. ruff + basedpyright both declare
+  `{ "python" }` and attach to the same buffer (ruff = lint/format,
+  basedpyright = types); the statusline shows both client names.
 - Servers are installed system-wide (PATH); Mason is not used.
 - Per-server customization: `vim.lsp.config(name, {...})` in the spec, or
   `after/lsp/<name>.lua` once overrides grow (the latter wins over the

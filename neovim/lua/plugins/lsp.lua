@@ -14,7 +14,11 @@ return {
             -- repo's analyzer config drives the in-editor diagnostics.
             -- markdown_oxide: Obsidian-compatible PKM LSP; the pack's config
             -- assumes the binary is on PATH (.git is a root marker here).
-            vim.lsp.enable({ "emmylua_ls", "markdown_oxide" })
+            -- ruff + basedpyright: python lint/format + types; both pack
+            -- configs declare filetypes = { "python" }, so enable() alone
+            -- starts them on python buffers. Binaries: pip install ruff /
+            -- npm install -g basedpyright (system PATH, no Mason).
+            vim.lsp.enable({ "emmylua_ls", "markdown_oxide", "ruff", "basedpyright" })
         end
     }
 }
