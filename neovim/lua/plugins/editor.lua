@@ -10,7 +10,12 @@ return {
             spec = {
                 -- hide the hydra triggers themselves from the popup
                 { "].", hidden = true },
-                { "[.", hidden = true }
+                { "[.", hidden = true },
+                -- leader group labels (rendered as +hunk, +diffview, ...)
+                { "<leader>h", group = "hunk" },
+                { "<leader>g", group = "diffview" },
+                { "<leader>f", group = "find" },
+                { "<leader>p", group = "python" }
             }
         },
         keys = {

@@ -123,6 +123,9 @@ neovim/
   from the popup itself.
 - Every mapping defined anywhere in the config sets a `desc` field so
   which-key can display it.
+- Leader group labels (in `opts.spec`, rendered as `+<name>`):
+  `<leader>h` → `+hunk` (gitsigns), `<leader>g` → `+diffview`,
+  `<leader>f` → `+find` (fff), `<leader>p` → `+python` (pydochide).
 
 ### Keymaps: global ergonomics
 
