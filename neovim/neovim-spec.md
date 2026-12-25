@@ -30,6 +30,8 @@ neovim/
 │   │   ├── terminal.lua    # toggleterm
 │   │   └── ui.lua          # mini.icons, mini.statusline, noice, dashboard
 │   └── util.lua            # small helpers shared by config + plugins
+├── lsp/
+│   └── ryl.lua             # ryl (yaml) server config — no pack entry exists
 ├── after/
 │   ├── ftplugin/           # filetype overrides (nvim loads these natively)
 │   │   └── python.lua      # python buffer setup: folds, keywordprg, :Pydoc
@@ -219,6 +221,19 @@ neovim/
   `pyproject.toml`, `setup.py`, `setup.cfg`, `requirements.txt`,
   `Pipfile`, `.git`. Its `on_attach` adds the buffer commands
   `:LspPyrightOrganizeImports` and `:LspPyrightSetPythonPath`.
+- Server 5: `ryl` — a fast YAML linter/formatter with a built-in LSP mode
+  ([owenlamont/ryl](https://github.com/owenlamont/ryl), `ryl server`).
+  The pack has no config for it (ryl's editor-integration docs say to
+  register it manually until one exists), so the config lives in the
+  repo's own `lsp/ryl.lua`: `vim.lsp.config` discovers `lsp/<name>.lua`
+  from anywhere on the runtimepath, and this config dir is on it via the
+  junction/symlink. `cmd = { "ryl", "server" }`, `filetypes = { "yaml" }`
+  (markdown embedded-YAML support deliberately not wired up yet), root
+  markers `.ryl.toml` / `ryl.toml` / `.git` per ryl's docs. Two
+  caveats: ryl enables no lint rules without configuration (diagnostics
+  need a `.ryl.toml` or user-global config; formatting works regardless),
+  and it is meant to run alongside a schema server
+  (Red Hat's `yaml-language-server`), which is not installed here.
 - Per-filetype attach: every pack config declares `filetypes`, so
   `vim.lsp.enable` alone starts each server when a matching buffer
   loads — no manual FileType autocmd. ruff + basedpyright both declare
