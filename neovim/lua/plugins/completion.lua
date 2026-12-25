@@ -16,9 +16,37 @@ return {
             "xzbdmw/colorful-menu.nvim"
         },
         opts = {
-            -- Tab/S-Tab select next/prev, <CR> accept, <C-e> hide,
-            -- <C-j>/<C-k> scroll the docs popup.
-            keymap = { preset = "super-tab" },
+            -- Tab/S-Tab cycle the menu when it is visible, otherwise
+            -- jump snippet placeholders (fallback inserts a tab when
+            -- neither applies); <CR> accepts, <C-e> hides,
+            -- <C-j>/<C-k> scroll the docs popup. The super-tab preset
+            -- alone would make Tab accept and S-Tab snippet-only.
+            -- <C-Space> shows the menu / docs; <C-S-2> is the alias
+            -- for terminals that send Ctrl+Space as <C-S-2>, with
+            -- the same command chain.
+            keymap = {
+                preset = "super-tab",
+                ["<C-S-2>"] = { "show", "show_documentation", "hide_documentation" },
+                ["<CR>"] = { "accept", "fallback" },
+                ["<Tab>"] = {
+                    function (cmp)
+                        if cmp.is_menu_visible() then
+                            return cmp.select_next()
+                        end
+                        return cmp.snippet_forward()
+                    end,
+                    "fallback"
+                },
+                ["<S-Tab>"] = {
+                    function (cmp)
+                        if cmp.is_menu_visible() then
+                            return cmp.select_prev()
+                        end
+                        return cmp.snippet_backward()
+                    end,
+                    "fallback"
+                }
+            },
             completion = {
                 documentation = { auto_show = true },
                 menu = {

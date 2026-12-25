@@ -285,11 +285,17 @@ neovim/
 - Snippets run through blink's native `vim.snippet` engine (nvim 0.13),
   which loads [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)
   directly — that dependency is data only; no LuaSnip/mini.snippets.
-- Keymap preset `super-tab`: Tab/S-Tab select next/previous, `<CR>`
-  accept, `<C-e>` hide, `<C-j>`/`<C-k>` scroll the docs popup,
-  `<C-Space>` trigger/show-docs/hide-docs (a command chain). Preset
-  mappings register buffer-locally on `InsertEnter`, so they win over
-  other insert-mode mappings (e.g. autopairs) without clobbering them.
+- Keymap preset `super-tab`, with Tab/S-Tab and `<CR>` overridden:
+  Tab cycles next / S-Tab previous while the menu is visible,
+  otherwise they jump snippet placeholders, falling back to a
+  literal tab; `<CR>` accepts. (The preset alone makes Tab accept
+  and S-Tab snippet-only.) `<C-e>` hides, `<C-j>`/`<C-k>` scroll
+  the docs popup, `<C-Space>` trigger/show-docs/hide-docs (a
+  command chain), plus a `<C-S-2>` alias with the same chain for
+  terminals that send Ctrl+Space as `<C-S-2>`. Preset mappings
+  register buffer-locally on `InsertEnter`, so they win over
+  other insert-mode mappings (e.g. autopairs) without clobbering
+  them.
 - Sources: the blink default `{ "lsp", "path", "snippets", "buffer" }`,
   kept explicit in the spec for discoverability.
 - Documentation popup `auto_show = true` (opens 500ms after selection);
