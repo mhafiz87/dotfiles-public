@@ -1,0 +1,57 @@
+-- Completion: blink.cmp (stable v1) + colorful-menu for menu labels.
+-- Pinned to version = "1.*": V2 is under development with breaking changes.
+-- At a release tag blink downloads a prebuilt fuzzy-matcher binary (curl +
+-- git), so no Rust toolchain is needed; the default
+-- "prefer_rust_with_warning" implementation falls back to pure Lua when the
+-- binary is unavailable. Snippets run through blink's native vim.snippet
+-- engine, which loads friendly-snippets directly — no LuaSnip.
+
+return {
+    {
+        "saghen/blink.cmp",
+        version = "1.*",
+        event = "InsertEnter",
+        dependencies = {
+            "rafamadriz/friendly-snippets", -- data only, loaded by vim.snippet
+            "xzbdmw/colorful-menu.nvim"
+        },
+        opts = {
+            -- Tab/S-Tab select next/prev, <CR> accept, <C-e> hide,
+            -- <C-j>/<C-k> scroll the docs popup.
+            keymap = { preset = "super-tab" },
+            completion = {
+                documentation = { auto_show = true },
+                menu = {
+                    draw = {
+                        -- colorful-menu merges label + label_description into
+                        -- the label, so the description column is dropped.
+                        columns = { { "kind_icon" }, { "label", gap = 1 } },
+                        components = {
+                            label = {
+                                text = function (ctx)
+                                    return require("colorful-menu").blink_components_text(ctx)
+                                end,
+                                highlight = function (ctx)
+                                    return require("colorful-menu").blink_components_highlight(ctx)
+                                end
+                            }
+                        }
+                    }
+                }
+            },
+            signature = { enabled = true },
+            sources = { default = { "lsp", "path", "snippets", "buffer" } }
+        },
+        config = function (_, opts)
+            require("blink.cmp").setup(opts)
+            -- colorful-menu recommends a bold-only match highlight (no fg
+            -- color) so its treesitter colors stay readable; re-apply on
+            -- colorscheme changes so the theme cannot override it.
+            local function style_matches()
+                vim.api.nvim_set_hl(0, "BlinkCmpLabelMatch", { bold = true })
+            end
+            style_matches()
+            vim.api.nvim_create_autocmd("ColorScheme", { callback = style_matches })
+        end
+    }
+}

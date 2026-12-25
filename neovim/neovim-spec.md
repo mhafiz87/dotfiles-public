@@ -21,7 +21,7 @@ neovim/
 │   ├── plugins/            # one file per concern; each file is a spec table
 │   │   ├── init.lua        # tracked directory anchor; empty spec list for now
 │   │   ├── colorscheme.lua
-│   │   ├── completion.lua  # blink.cmp or nvim-cmp
+│   │   ├── completion.lua  # blink.cmp + colorful-menu
 │   │   ├── lsp.lua         # nvim-lspconfig config pack + vim.lsp.enable servers
 │   │   ├── treesitter.lua  # parsers, highlight, indent
 │   │   ├── editor.lua      # which-key, comment, surround, etc.
@@ -246,6 +246,52 @@ neovim/
 - Adding a language: one `vim.lsp.enable` entry plus an optional override
   block. Servers must be reachable on PATH — no machine-specific absolute
   paths in this public repo.
+
+### Completion: blink.cmp + colorful-menu
+
+- Use [blink.cmp](https://github.com/saghen/blink.cmp) for insert-mode
+  completion; spec lives in `lua/plugins/completion.lua`, loads on
+  `InsertEnter`.
+- Pinned `version = "1.*"`: V2 is under active development with breaking
+  changes; v1 is the stable line (docs: [cmp.saghen.dev](https://cmp.saghen.dev)).
+- No Rust toolchain required: at a release tag blink downloads a prebuilt
+  fuzzy-matcher binary (needs curl + git); the default
+  `fuzzy.implementation = "prefer_rust_with_warning"` falls back to the
+  pure-Lua matcher when the binary is unavailable.
+- Snippets run through blink's native `vim.snippet` engine (nvim 0.13),
+  which loads [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)
+  directly — that dependency is data only; no LuaSnip/mini.snippets.
+- Keymap preset `super-tab`: Tab/S-Tab select next/previous, `<CR>`
+  accept, `<C-e>` hide, `<C-j>`/`<C-k>` scroll the docs popup,
+  `<C-Space>` trigger/show-docs/hide-docs (a command chain). Preset
+  mappings register buffer-locally on `InsertEnter`, so they win over
+  other insert-mode mappings (e.g. autopairs) without clobbering them.
+- Sources: the blink default `{ "lsp", "path", "snippets", "buffer" }`,
+  kept explicit in the spec for discoverability.
+- Documentation popup `auto_show = true` (opens 500ms after selection);
+  signature help enabled (experimental, opt-in in v1). The popup depends
+  on the server providing documentation via `completionItem/resolve`
+  (verified headless on 0.13): emmylua_ls returns markdown docstrings and
+  the popup opens; basedpyright's resolve response carries no
+  `documentation`/`detail` at all, so for python the popup stays closed
+  until the server changes — `K` hover is unaffected (basedpyright serves
+  docstrings there).
+- [colorful-menu.nvim](https://github.com/xzbdmw/colorful-menu.nvim)
+  renders the menu labels: the `label` component comes from
+  `blink_components_text` / `blink_components_highlight`, and the columns
+  are `{ kind_icon }` + `{ label }` (the description column is dropped —
+  colorful-menu merges label and label_description into the label).
+  Coverage: basedpyright has built-in query support; `lua_ls` is supported
+  but this stack runs emmylua_ls, and yaml/toml/json have no built-in
+  queries — those fall back to kind-based highlighting. It leans on
+  treesitter queries, so installing parsers makes it richer over time.
+- `BlinkCmpLabelMatch` is set to bold-only (no fg color) per
+  colorful-menu's recommendation, re-applied on `ColorScheme` so the
+  theme cannot override it.
+- No LSP capability wiring needed: nvim ≥ 0.11's native `vim.lsp.config`
+  merges blink's capabilities automatically.
+- `completeopt` is already `"menu,menuone,noselect"` (options.lua) —
+  blink's requirement; cmdline completion stays native (`wildoptions`).
 
 ### Treesitter: nvim-treesitter
 
