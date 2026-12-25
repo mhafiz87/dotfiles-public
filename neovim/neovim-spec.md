@@ -10,13 +10,14 @@ neovim/
 ├── init.lua                # minimal entry: options → bootstrap lazy.nvim → wire config
 ├── lua/
 │   ├── config/
-│   │   ├── init.lua        # wiring: keymaps → autocmds → diagnostics → pydochide
+│   │   ├── init.lua        # wiring: keymaps → autocmds → diagnostics → pydochide → lsp-hover
 │   │   ├── lazy.lua        # lazy.nvim bootstrap + imports lua/plugins/*
 │   │   ├── options.lua     # editor options (numbers, tabs, search, undo, ...)
 │   │   ├── keymaps.lua     # global keymaps + leader conventions
 │   │   ├── autocmds.lua    # autocommands (yank highlight, rescans, ...)
 │   │   ├── diagnostics.lua # diagnostic signs / virtual text / floats
-│   │   └── pydochide.lua   # python docstring folding (:PyDocHide, <leader>pd)
+│   │   ├── pydochide.lua   # python docstring folding (:PyDocHide, <leader>pd)
+│   │   └── lsp-hover.lua   # decode HTML entities in LSP hover content
 │   ├── plugins/            # one file per concern; each file is a spec table
 │   │   ├── init.lua        # tracked directory anchor; empty spec list for now
 │   │   ├── colorscheme.lua
@@ -344,6 +345,30 @@ neovim/
   choice) for the word under the cursor or the given name, in a terminal
   window. Defined in the same ftplugin (guarded against re-runs), so it
   exists in python buffers.
+
+### LSP: hover entity decoding
+
+- basedpyright sends markdown docstrings with `&nbsp;` entities for
+  indentation (verified on 0.13), and nothing in nvim's render pipeline
+  decodes HTML entities — the hover float shows `&nbsp;` literally where
+  spaces were intended. emmylua_ls sends no entities, so lua hovers are
+  unaffected.
+- The hook is `vim.lsp.util.open_floating_preview`, not the registered
+  `vim.lsp.handlers["textDocument/hover"]`: `vim.lsp.buf.hover()` (what
+  `K` calls) aggregates client responses itself via `buf_request_all`
+  with an explicit callback, and `Client:request` only falls back to the
+  registered handler when none is given (verified on 0.13) — a handler
+  wrapper never sees the K flow. Every float preview, hover included,
+  renders through `open_floating_preview`: the single choke point. The
+  wrapper decodes each line before the original runs, which also covers
+  signature help and any other preview float.
+- Decoded entities: the six predefined ones — `&nbsp;` → space, `&amp;`,
+  `&lt;`, `&gt;`, `&quot;`, `&apos;`. Unknown entities are left as-is;
+  numeric entities (`&#160;`) are not handled (no server in this stack
+  sends them). `&nbsp;` becomes a plain space, not U+00A0: the float is
+  read-only text and non-breaking semantics do not matter there.
+- Required from `config/init.lua` at startup, so the wrapper is in place
+  before any client attaches.
 
 ## Tips
 
