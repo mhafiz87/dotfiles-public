@@ -31,7 +31,7 @@ neovim/
 │   └── util.lua            # small helpers shared by config + plugins
 ├── after/
 │   ├── ftplugin/           # filetype overrides (nvim loads these natively)
-│   │   └── python.lua      # docstring folding trigger (first after/ file)
+│   │   └── python.lua      # python buffer setup: folds, keywordprg, :Pydoc
 │   └── queries/            # custom tree-sitter queries / injections
 ├── selene.toml             # Lua lint settings for this tree (std, globals)
 ├── vim.yml                 # selene std library: lua51 base + vim global
@@ -318,6 +318,32 @@ neovim/
   that is ever wanted.
 - Requires the python treesitter parser (`:TSInstall python`); without it the
   fold notifies and does nothing rather than erroring.
+
+### Python: hover and pydoc
+
+- `K` shows the LSP hover popup in python buffers, exactly as in lua
+  buffers: nvim 0.13 installs a buffer-local `K → vim.lsp.buf.hover()`
+  mapping when a hover-capable client attaches (`lsp._set_defaults`), but
+  only when `keywordprg` is empty or "default".
+- nvim's python ftplugin sets `keywordprg = python3 -m pydoc` (else
+  `python`), which would make `K` run pydoc in a terminal window — and it
+  also blocks the automatic mapping on Windows: the "is it default?" check
+  compares the setting script's runtimepath name (forward slashes) against
+  `expand('$VIMRUNTIME')` (backslashes on Windows), so a ftplugin-set
+  `keywordprg` never counts as default (verified on 0.13). The same
+  mismatch would block it for any ftplugin that sets `keywordprg` (go,
+  perl, ruby, sh, ...); python is the only one in this stack.
+- Fix: `after/ftplugin/python.lua` resets `vim.bo.keywordprg = ""`, so the
+  first check passes and basedpyright's attach installs the native mapping.
+  The ftplugin phase runs before LSP attach (verified), so the reset lands
+  in time; `keywordprg` is buffer-local, so other filetypes are untouched.
+  Until basedpyright attaches (its node startup takes a few seconds), `K`
+  is a silent no-op — same as lua before emmylua_ls attaches.
+- `:Pydoc [name]` keeps pydoc available after the reset: runs
+  `python3 -m pydoc` (or `python`, mirroring nvim's ftplugin executable
+  choice) for the word under the cursor or the given name, in a terminal
+  window. Defined in the same ftplugin (guarded against re-runs), so it
+  exists in python buffers.
 
 ## Tips
 
