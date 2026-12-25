@@ -25,7 +25,7 @@ neovim/
 │   │   ├── lsp.lua         # nvim-lspconfig config pack + vim.lsp.enable servers
 │   │   ├── treesitter.lua  # parsers, highlight, indent
 │   │   ├── editor.lua      # which-key, comment, surround, etc.
-│   │   ├── files.lua       # neo-tree/oil + fzf-lua/telescope
+│   │   ├── files.lua       # fff file/content search picker
 │   │   ├── git.lua         # gitsigns, diffview
 │   │   ├── terminal.lua    # toggleterm
 │   │   └── ui.lua          # mini.icons, mini.statusline, noice, dashboard
@@ -322,6 +322,34 @@ neovim/
   merges blink's capabilities automatically.
 - `completeopt` is already `"menu,menuone,noselect"` (options.lua) —
   blink's requirement; cmdline completion stays native (`wildoptions`).
+
+### File search: fff
+
+- Use [fff](https://github.com/dmtrKovalenko/fff) (`dmtrKovalenko/fff`, not
+  the old `fff.nvim` name) for fuzzy file picking and live content grep.
+  Spec lives in `lua/plugins/files.lua`; it replaces the planned
+  fzf-lua/telescope picker — a file *tree* (neo-tree/oil) is still not
+  wired up.
+- `build` runs `require("fff.download").download_or_build_binary()`: it
+  downloads a prebuilt native binary per platform (curl on PATH) and falls
+  back to `cargo build --release -p fff-nvim` only if the download fails.
+  `lazy = false`: the plugin lazy-initialises itself on `UIEnter`, so no
+  event trigger is needed.
+- No `opts`: upstream defaults apply — `lazy_sync = true`, frecency and
+  history DBs under `stdpath("cache")` / `stdpath("data")`, git status
+  refreshed while the picker is open, and the picker border follows the
+  global `winborder = "rounded"`. The debug scoring panel stays off by
+  default (`:FFFDebug` / `<F2>` in the picker toggles it).
+- Keys (all with `desc` for which-key): `<leader>ff` find files,
+  `<leader>fg` live grep, `<leader>fz` live grep with fuzzy/plain modes
+  only, `<leader>fw` (normal + visual) grep the word under the cursor /
+  selection.
+- The persistent mapped index (`vim.g.fff` `base_path`/`mapped_index` plus
+  a `VimLeavePre` save autocmd) is deliberately *not* wired up: it
+  disables the background watcher, so new/deleted files stay stale until
+  the project's `.fff` file is deleted and the project is reopened.
+- Commands: `:FFFScan` (rescan), `:FFFRefreshGit`, `:FFFHealth`,
+  `:FFFDebug [on|off|toggle]`, `:FFFOpenLog`.
 
 ### Treesitter: nvim-treesitter
 
