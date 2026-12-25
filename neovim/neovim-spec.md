@@ -351,6 +351,26 @@ neovim/
 - Commands: `:FFFScan` (rescan), `:FFFRefreshGit`, `:FFFHealth`,
   `:FFFDebug [on|off|toggle]`, `:FFFOpenLog`.
 
+### Git: gitsigns + diffview
+
+- Use [gitsigns](https://github.com/lewis6991/gitsigns.nvim) for gutter
+  signs, blame, and hunk staging, and
+  [diffview](https://github.com/sindrets/diffview.nvim) for side-by-side
+  diffs and file history. Spec lives in `lua/plugins/git.lua`.
+- Minimal on purpose: commit/branch/push stay in the terminal, and no
+  full git client (Neogit/fugitive) is wired up. `mini.statusline`
+  already shows branch/diff and fff already shows git status, so no
+  plugin is needed just for status display.
+- gitsigns loads on `BufReadPost` with default opts; its keys are
+  buffer-local, set in `on_attach`: `]h` / `[h` next/prev hunk,
+  `<leader>hs` stage hunk, `<leader>hr` reset hunk, `<leader>hS` /
+  `<leader>hR` stage/reset buffer, `<leader>hp` preview hunk,
+  `<leader>hb` blame line, `<leader>hd` / `<leader>hD` diff this
+  (index / staged), `<leader>ht` toggle deleted sections.
+- diffview is lazy on its commands (`DiffviewOpen`, `DiffviewClose`,
+  `DiffviewFileHistory`) with default opts: `<leader>gd` open,
+  `<leader>gh` file history for the current file, `<leader>gq` close.
+
 ### Treesitter: nvim-treesitter
 
 - Use [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
