@@ -132,6 +132,29 @@ neovim/
 - Normal-mode `~` toggles case and keeps the cursor on the character
   (Vim's default steps right one); the count is passed through.
 
+### Colorscheme: tokyonight
+
+- Use [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) as the
+  colorscheme, `moon` style. Spec lives in `lua/plugins/colorscheme.lua`.
+- `lazy = false` + `priority = 1000`: loads before all other plugins so
+  everything is themed from startup — no flicker, no default-colorscheme
+  flash.
+- `opts = { style = "moon" }` with a `config` that calls `setup(opts)`
+  then `vim.cmd.colorscheme("tokyonight")` — the README requires the
+  configuration to be set BEFORE loading the colorscheme. Upstream's
+  default style is already `moon`, but pinning it explicitly keeps the
+  intent if that ever changes.
+- Styles: `storm`, `moon`, `night`, `day`. Each also exists as its own
+  colorscheme name (`:colorscheme tokyonight-moon`), which works without
+  any setup if you prefer the plugin defaults.
+- Auto plugin integration: under lazy.nvim, tokyonight themes managed
+  plugins automatically (`plugins.auto = true`) — which-key,
+  mini.statusline, mini.icons, and completion engines (blink.cmp /
+  nvim-cmp) are all in its supported table, so no per-plugin theme
+  config is needed. Treesitter uses core highlight groups that every
+  colorscheme defines.
+- Requires nvim ≥ 0.8; tracks the default `main` branch.
+
 ### Icons: mini.icons
 
 - Use [mini.icons](https://github.com/nvim-mini/mini.icons) as the icon
