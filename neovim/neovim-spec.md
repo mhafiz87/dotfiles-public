@@ -14,7 +14,7 @@ neovim/
 │   │   ├── lazy.lua        # lazy.nvim bootstrap + imports lua/plugins/*
 │   │   ├── options.lua     # editor options (numbers, tabs, search, undo, ...)
 │   │   ├── keymaps.lua     # global keymaps + leader conventions
-│   │   ├── autocmds.lua    # autocommands (yank highlight, rescans, ...)
+│   │   ├── autocmds.lua    # autocommands (yank highlight, cursor restore, ...)
 │   │   ├── diagnostics.lua # diagnostic signs / virtual text / floats
 │   │   ├── pydochide.lua   # python docstring folding (:PyDocHide, <leader>pd)
 │   │   └── lsp-hover.lua   # decode HTML entities in LSP hover content
@@ -142,6 +142,27 @@ neovim/
   return to insert mode with `gi`. Alt sequences depend on the terminal.
 - Normal-mode `~` toggles case and keeps the cursor on the character
   (Vim's default steps right one); the count is passed through.
+
+### Autocmds: general buffer behaviour
+
+- `lua/config/autocmds.lua` holds the general autocmds; plugin-specific
+  ones stay in their plugin specs (treesitter `FileType`, blink
+  `ColorScheme`, LSP lazy-load triggers). Each uses a descriptive
+  `nvim_create_augroup` with `clear = true`.
+- `TextYankPost` flashes the yanked region via `vim.highlight.on_yank`
+  (`IncSearch`, 200ms).
+- `BufReadPost` restores the cursor to the last position (`'` mark),
+  guarded to a set mark still within the buffer and `pcall`-guarded
+  against a column that no longer fits the edited line.
+- `FileType`: `spell` for markdown / text / gitcommit, plus `wrap` for
+  gitcommit. Python is handled by `after/ftplugin/python.lua`.
+- `WinEnter` / `WinLeave` set `cursorline` only in the active window
+  (refining the global `cursorline` in options.lua).
+- `BufWritePre` strips trailing whitespace in modifiable buffers only,
+  saving/restoring the window view so cursor and scroll position are
+  preserved.
+- `BufEnter` / `FocusGained` run `checktime`, relying on `autoread` in
+  options.lua to reload externally changed files without prompting.
 
 ### Colorscheme: tokyonight
 
