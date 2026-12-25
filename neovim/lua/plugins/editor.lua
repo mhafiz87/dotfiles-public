@@ -17,6 +17,7 @@ return {
                 { "<leader>f", group = "find" },
                 { "<leader>p", group = "python" },
                 { "<leader>d", group = "diagnostics" },
+                { "<leader>s", group = "search" },
                 { "<leader><leader>", group = "flash" }
             }
         },

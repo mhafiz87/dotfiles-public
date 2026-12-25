@@ -264,6 +264,32 @@ neovim/
   compensates for `showmode = false` in options.lua.
 - Global statusline (`laststatus = 3`) is already set in options.lua.
 
+### UI: snacks.nvim
+
+- Use [snacks.nvim](https://github.com/folke/snacks.nvim) for small QoL
+  modules only in the first pass. Spec lives in `lua/plugins/snacks.lua`;
+  `priority = 1000`, `lazy = false` (setup creates autocmds). Modules
+  not listed stay disabled by default — explicit `enabled = true` is
+  required per module. mini.icons (ui.lua) provides icons.
+- Enabled first pass: `bigfile` (large files), `indent` (guides),
+  `input` (better `vim.ui.input`), `notifier` (pretty `vim.notify`,
+  `timeout = 3000`), `picker`, and `words` (LSP reference navigation).
+- Picker keys only where fff does not already cover it: `<leader>,`
+  buffers, `<leader>sd` / `<leader>sD` diagnostics,
+  `<leader>sj` jumps, `<leader>sk` keymaps, `<leader>su` undo,
+  `<leader>ss` / `<leader>sS` LSP symbols, `<leader>uC` colorschemes.
+  fff keeps `<leader>ff` / `fg` / `fz` / `fw`. `<leader>s` gets a
+  `+search` group label in `lua/plugins/editor.lua`.
+- `]]` / `[[` jump to the next/previous LSP reference via
+  `require("snacks").words.jump(±vim.v.count1)` (normal/terminal mode).
+  `<leader>n` shows notification history; `<leader>un` dismisses all.
+- Deliberately off for now: `explorer` (duplicates fff/netrw),
+  `terminal` / `lazygit` / `git` / `gh` / `gitbrowse` (git stays
+  minimal — gitsigns + diffview, terminal for commit/push),
+  `dashboard`, `quickfile`, `statuscolumn`, `scroll`, `scope`,
+  `dim`, `zen`, `bufdelete`, `scratch`, `toggle`. Enable one at a
+  time in later passes.
+
 ### LSP: nvim-lspconfig config pack
 
 - Use [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) as a
