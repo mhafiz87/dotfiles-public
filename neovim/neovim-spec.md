@@ -155,7 +155,9 @@ neovim/
   guarded to a set mark still within the buffer and `pcall`-guarded
   against a column that no longer fits the edited line.
 - `FileType`: `spell` for markdown / text / gitcommit, plus `wrap` for
-  gitcommit. Python is handled by `after/ftplugin/python.lua`.
+  gitcommit, set via `vim.wo` — both are window-local options, so
+  `vim.bo[buf]` errors (this broke LSP hover previews, which open as
+  markdown buffers). Python is handled by `after/ftplugin/python.lua`.
 - `WinEnter` / `WinLeave` set `cursorline` only in the active window
   (refining the global `cursorline` in options.lua).
 - `BufWritePre` strips trailing whitespace in modifiable buffers only,

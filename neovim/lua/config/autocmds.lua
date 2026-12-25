@@ -24,16 +24,19 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     end
 })
 
--- Buffer-local tweaks by filetype: spellchecking for prose-like buffers,
--- and wrapping for commit messages. Python is handled by
+-- Window-local tweaks by filetype: spellchecking for prose-like buffers,
+-- and wrapping for commit messages. spell and wrap are window-local
+-- options, so they go through vim.wo (the window displaying the buffer);
+-- vim.bo[buf] errors for window-local options — that broke LSP hover
+-- previews, which open as markdown buffers. Python is handled by
 -- after/ftplugin/python.lua, not here.
 vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("filetype_tweaks", { clear = true }),
     pattern = { "markdown", "text", "gitcommit" },
     callback = function (args)
-        vim.bo[args.buf].spell = true
+        vim.wo.spell = true
         if args.match == "gitcommit" then
-            vim.bo[args.buf].wrap = true
+            vim.wo.wrap = true
         end
     end
 })
