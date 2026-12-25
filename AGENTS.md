@@ -33,7 +33,7 @@ When a task ends with file changes (added, modified, or removed):
 - [prek](https://github.com/j178/prek) runs on every commit; config lives in `prek.toml`: built-in hygiene hooks, plus local `system` hooks running machine-installed tools (`shellcheck`, `rumdl`, `selene`, `emmylua_check`, `luafmt`).
 - Fixer hooks (`trailing-whitespace`, `end-of-file-fixer`, `luafmt`) that rewrite files fail the commit: re-stage the fixed files and commit again.
 - Style configs: Markdown → `.rumdl.toml`, Lua → `luafmt.toml`. Change rules there, not by editing hook args.
-- After changing `prek.toml` or adding files, verify with `prek run --all-files`.
+- After changing `prek.toml` or adding files, verify with `prek run --all-files`; it only checks git-tracked files, so a new file is skipped until committed — re-run it after committing a new file and commit any fixer rewrites as a follow-up.
 
 ## Content rules
 
