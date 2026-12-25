@@ -126,6 +126,7 @@ neovim/
 - Leader group labels (in `opts.spec`, rendered as `+<name>`):
   `<leader>h` → `+hunk` (gitsigns), `<leader>g` → `+diffview`,
   `<leader>f` → `+find` (fff), `<leader>p` → `+python` (pydochide),
+  `<leader>d` → `+diagnostics` (native `vim.diagnostic`),
   `<leader><leader>` → `+flash` (flash.nvim).
 
 ### Navigation: flash
@@ -166,6 +167,31 @@ neovim/
   return to insert mode with `gi`. Alt sequences depend on the terminal.
 - Normal-mode `~` toggles case and keeps the cursor on the character
   (Vim's default steps right one); the count is passed through.
+
+### Diagnostics: baseline
+
+- No diagnostic plugin: diagnostics come from the LSP servers
+  (ruff, basedpyright, emmylua_ls, ryl, markdown_oxide) via native
+  `vim.diagnostic`.
+- `lua/config/diagnostics.lua` sets only `severity_sort = true`;
+  signs, virtual text, underline, and float style keep Neovim
+  defaults.
+- Keymaps (normal mode, `function()` rhs, `desc` for which-key):
+  `]d` / `[d` jump to the next/previous diagnostic via
+  `vim.diagnostic.jump({ count = ±1 })` and then show its float via
+  `vim.diagnostic.open_float({ scope = "line", close_events = {},
+  focus = false })` on a schedule — `CursorMoved` fires only after
+  the jump returns, and `open_float` closes on the next
+  `CursorMoved`, so a default `close_events` would kill the new
+  float (and, on repeated jumps, race the close of the previous
+  float, showing floats only every other jump); `focus = false`
+  stops a second call from focusing the existing float (`focus_id`
+  reuse) and instead closes it and opens a fresh one; a
+  `CursorMoved` guard dismisses the float on the next real move,
+  ignoring the deferred jump event (cursor still at the jump
+  target) (feeding the `]` / `[` hydra loop), `<leader>df` shows
+  the current line's diagnostics in a floating window via
+  `vim.diagnostic.open_float({ scope = "line" })`.
 
 ### Autocmds: general buffer behaviour
 

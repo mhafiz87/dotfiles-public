@@ -16,6 +16,7 @@ return {
                 { "<leader>g", group = "diffview" },
                 { "<leader>f", group = "find" },
                 { "<leader>p", group = "python" },
+                { "<leader>d", group = "diagnostics" },
                 { "<leader><leader>", group = "flash" }
             }
         },
