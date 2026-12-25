@@ -36,6 +36,13 @@ vim.opt.hlsearch = true
 vim.opt.incsearch = true
 vim.opt.inccommand = "split"
 
+-- Completion
+-- completeopt: insert mode only. Cmdline completion (: / ?) is
+-- wildoptions; keep wildmode at its default "full" — list/longest
+-- would bypass the popup menu.
+vim.opt.completeopt = { "menu", "menuone", "noselect" }
+vim.opt.wildoptions = { "pum", "tagfile", "fuzzy" }
+
 -- Editing / files
 vim.opt.undofile = true
 vim.opt.swapfile = false

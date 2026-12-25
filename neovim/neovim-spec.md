@@ -63,6 +63,20 @@ neovim/
   `laststatus = 3`, `showmode = false` (statusline plugin shows the mode).
 - Search: `ignorecase` + `smartcase`, `hlsearch`, `incsearch`,
   `inccommand = "split"`.
+- Completion: `completeopt = "menu,menuone,noselect"` — insert-mode
+  only (docs: "does not apply to cmdline-completion"); `menuone` shows
+  the popup even for a single match, `noselect` keeps nothing
+  pre-selected so `<CR>` never inserts a match blindly. Affects the
+  built-in `<C-x>` family (incl. `<C-x><C-o>` LSP).
+- Command-line completion (`:` / `/` / `?`) is governed by
+  `wildoptions`, not `completeopt`. Set to `"pum,tagfile,fuzzy"`:
+  `pum` + `tagfile` are the nvim 0.13 defaults (popup menu styled like
+  insert completion; tag lists with kind/file); `fuzzy` adds
+  subsequence matching sorted by best match — file/directory names
+  keep wildcard expansion, fuzzy does not apply to them. Tab is the
+  trigger (`wildchar`), `<C-p>`/`<C-n>`/arrows navigate. Keep
+  `wildmode` at its default `"full"` — the docs say `list`/`longest`
+  do not start wildmenu mode, which would bypass the popup.
 - Files: `undofile` (persistent undo; the default `undodir`
   `stdpath("state")/undo` is created via `vim.fn.mkdir`), `swapfile = false`,
   `clipboard = "unnamedplus"`, `confirm`, `autoread`, `hidden`, `mouse = "a"`,
