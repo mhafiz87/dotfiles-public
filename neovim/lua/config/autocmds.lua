@@ -4,10 +4,11 @@
 -- specs (treesitter FileType, blink ColorScheme, LSP lazy-load triggers).
 
 -- Flash the yanked region briefly, like Vim's visual yank highlight.
+-- vim.hl.hl_op replaces the deprecated vim.hl.on_yank (vim.highlight alias).
 vim.api.nvim_create_autocmd("TextYankPost", {
     group = vim.api.nvim_create_augroup("yank_highlight", { clear = true }),
     callback = function ()
-        vim.highlight.on_yank({ higroup = "IncSearch", timeout = 200 })
+        vim.hl.hl_op({ higroup = "IncSearch", timeout = 200 })
     end
 })
 

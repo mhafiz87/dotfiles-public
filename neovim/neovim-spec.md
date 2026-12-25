@@ -149,8 +149,9 @@ neovim/
   ones stay in their plugin specs (treesitter `FileType`, blink
   `ColorScheme`, LSP lazy-load triggers). Each uses a descriptive
   `nvim_create_augroup` with `clear = true`.
-- `TextYankPost` flashes the yanked region via `vim.highlight.on_yank`
-  (`IncSearch`, 200ms).
+- `TextYankPost` flashes the yanked region via `vim.hl.hl_op`
+  (`IncSearch`, 200ms) — the replacement for the deprecated
+  `vim.hl.on_yank` / `vim.highlight` alias.
 - `BufReadPost` restores the cursor to the last position (`'` mark),
   guarded to a set mark still within the buffer and `pcall`-guarded
   against a column that no longer fits the edited line.
