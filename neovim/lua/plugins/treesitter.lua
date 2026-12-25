@@ -13,7 +13,7 @@ return {
         branch = "main",
         lazy = false,
         build = ":TSUpdate",
-        config = function()
+        config = function ()
             -- Start highlighting + tree-sitter indentation for every buffer
             -- whose filetype has an installed parser. The pcall skips
             -- filetypes without one (verified: start() errors, not returns
@@ -21,7 +21,7 @@ return {
             -- markdown_inline, query, vim, vimdoc out of the box.
             vim.api.nvim_create_autocmd("FileType", {
                 group = vim.api.nvim_create_augroup("treesitter", { clear = true }),
-                callback = function()
+                callback = function ()
                     if pcall(vim.treesitter.start) then
                         vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
                     end
