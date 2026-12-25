@@ -61,6 +61,12 @@ neovim/
   (pinned — Neovim already defaults to off), `breakindent`,
   `list` with `listchars`, `winborder = "rounded"`, `smoothscroll`,
   `laststatus = 3`, `showmode = false` (statusline plugin shows the mode).
+- netrw: line numbers stay on in directory listings. netrw re-applies
+  `g:netrw_bufsettings` via `setl` on every listing refresh, and its
+  default (`"noma nomod nonu nobl nowrap ro nornu"`) forces `nonu
+  nornu`. The variable is only initialized when undefined, so setting
+  it in options.lua — minus `nonu nornu` — wins and survives directory
+  changes (an autocmd would be overwritten on the next refresh).
 - Search: `ignorecase` + `smartcase`, `hlsearch`, `incsearch`,
   `inccommand = "split"`.
 - Completion: `completeopt = "menu,menuone,noselect"` — insert-mode

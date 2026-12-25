@@ -29,6 +29,14 @@ vim.opt.smoothscroll = true
 vim.opt.laststatus = 3
 vim.opt.showmode = false
 
+-- File browser (netrw)
+-- netrw re-applies g:netrw_bufsettings via setl on every listing
+-- refresh, and its default ("noma nomod nonu nobl nowrap ro nornu")
+-- turns line numbers off in the directory listing. The variable is
+-- only initialized when undefined, so setting it here wins; dropping
+-- "nonu nornu" keeps number/relativenumber active across navigation.
+vim.g.netrw_bufsettings = "noma nomod nobl nowrap ro"
+
 -- Search
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
