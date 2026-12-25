@@ -38,3 +38,12 @@ vim.keymap.set("n", "~", function ()
     vim.api.nvim_win_set_cursor(0, pos)
 end, { desc = "Toggle Case (Keep Cursor)" }
 )
+
+-- Toggle python docstrings between hidden (folded) and shown. The state is
+-- detected from the actual folds, so manual zo/zc cannot desync it. Python
+-- buffers fold automatically via after/ftplugin/python.lua; :PyDocHide
+-- always re-folds. Outside python buffers it warns instead.
+vim.keymap.set("n", "<leader>pd", function ()
+    require("config.pydochide").toggle()
+end, { desc = "Toggle Python Docstrings" }
+)

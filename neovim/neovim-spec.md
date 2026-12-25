@@ -10,12 +10,13 @@ neovim/
 ├── init.lua                # minimal entry: options → bootstrap lazy.nvim → wire config
 ├── lua/
 │   ├── config/
-│   │   ├── init.lua        # wiring: keymaps → autocmds → diagnostics (options loads first)
+│   │   ├── init.lua        # wiring: keymaps → autocmds → diagnostics → pydochide
 │   │   ├── lazy.lua        # lazy.nvim bootstrap + imports lua/plugins/*
 │   │   ├── options.lua     # editor options (numbers, tabs, search, undo, ...)
 │   │   ├── keymaps.lua     # global keymaps + leader conventions
 │   │   ├── autocmds.lua    # autocommands (yank highlight, rescans, ...)
-│   │   └── diagnostics.lua # diagnostic signs / virtual text / floats
+│   │   ├── diagnostics.lua # diagnostic signs / virtual text / floats
+│   │   └── pydochide.lua   # python docstring folding (:PyDocHide, <leader>pd)
 │   ├── plugins/            # one file per concern; each file is a spec table
 │   │   ├── init.lua        # tracked directory anchor; empty spec list for now
 │   │   ├── colorscheme.lua
@@ -30,6 +31,7 @@ neovim/
 │   └── util.lua            # small helpers shared by config + plugins
 ├── after/
 │   ├── ftplugin/           # filetype overrides (nvim loads these natively)
+│   │   └── python.lua      # docstring folding trigger (first after/ file)
 │   └── queries/            # custom tree-sitter queries / injections
 ├── selene.toml             # Lua lint settings for this tree (std, globals)
 ├── vim.yml                 # selene std library: lua51 base + vim global
@@ -275,6 +277,47 @@ neovim/
   filetype to the `json` parser, so installing `json` covers `.jsonc`.
 - Custom query overrides go in `after/queries/` (see Conventions), not in
   the plugin spec.
+
+### Python: docstring folding
+
+- Module-, function-, and class-level docstrings are wrapped in manual folds
+  when a python buffer opens, so the code reads without documentation noise;
+  `za` / `zo` / `zc` behave as usual.
+- Native reimplementation of
+  [pydochide.nvim](https://github.com/camAtGitHub/pydochide.nvim) (itself a
+  Lua rewrite of yhat/vim-docstring) — no plugin dependency, and two of its
+  rough edges are fixed here: the parser lookup is pcall-guarded (upstream
+  lets `get_parser` error when the python parser is missing) and module
+  docstrings are folded too (the rewrite dropped them; the original
+  vim-docstring had them).
+- Files: `lua/config/pydochide.lua` holds the logic and defines `:PyDocHide`
+  (required from `init.lua` at startup, so the command always exists);
+  `after/ftplugin/python.lua` — the first file under `after/` — triggers the
+  fold when python buffers open (nvim sources ftplugins natively; verified it
+  loads `.lua` ftplugins on 0.13); `<leader>pd` in `keymaps.lua` toggles
+  show/hide on demand. Outside python buffers the command and keymap warn
+  instead of folding.
+- Detection is one declarative treesitter query instead of a recursive tree
+  walk: the `.` anchors make *first child* mandatory, so only a string that
+  is the first statement of the module or of a `function_definition` /
+  `class_definition` body counts — a trailing string literal is not folded
+  (both behaviors verified on 0.13). `async def` produces the same
+  `function_definition` node, so async functions need no extra pattern.
+- Single-line docstrings stay unfolded: a one-line fold only swaps the text
+  for a fold marker (upstream skips them too).
+- Folds are manual and window-local (`zE` clears the current window, then
+  `:fold` per docstring) and do not track edits. `:PyDocHide` always
+  rebuilds them (hide). `<leader>pd` toggles: when any docstring fold is
+  closed it clears the window's folds (show), otherwise it re-folds (hide).
+  The state is read from the actual folds rather than a remembered flag, so
+  manual `zo` / `zc` or window splits cannot desync it, and a buffer without
+  multi-line docstrings is a no-op. Each fold run clears first, making
+  re-runs idempotent.
+- `foldmethod` is set to `manual` for the python window. Trade-off: this
+  would override a future treesitter `foldexpr` setup for python; revisit if
+  that is ever wanted.
+- Requires the python treesitter parser (`:TSInstall python`); without it the
+  fold notifies and does nothing rather than erroring.
 
 ## Tips
 
